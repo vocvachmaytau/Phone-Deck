@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Khỉ Ăn Chuối – Claude Meter",
+  "version": "1.0",
+  "description": "Đọc hạn mức Claude từ claude.ai (đã đăng nhập) và gửi cho Claude Meter trên máy này.",
+  "permissions": ["alarms"],
+  "host_permissions": ["https://claude.ai/*", "http://127.0.0.1:8787/*", "http://localhost:8787/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Claude Meter",
+    "default_icon": { "16": "icon16.png", "32": "icon32.png" }
+  },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}

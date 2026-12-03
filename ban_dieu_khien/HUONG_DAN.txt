@@ -1,0 +1,95 @@
+BÀN ĐIỀU KHIỂN – điện thoại làm màn hình phụ cho máy tính Windows
+=================================================================
+
+CÀI ĐẶT (máy mới)
+1. Giải nén tệp .zip, bấm đúp CAI_DAT.bat.
+   - Tự cài Python nếu máy chưa có.
+   - Chép chương trình vào %LOCALAPPDATA%\BanDieuKhien, tạo lối tắt "Ban dieu khien" trên màn hình nền.
+   - Tự chạy cùng Windows, mở trang "Kết nối điện thoại".
+2. Trên điện thoại (cùng Wi-Fi): mở camera, quét mã QR trên trang đó là vào thẳng.
+   Không quét được: gõ địa chỉ hiện trên trang, rồi nhập mã PIN 6 số.
+3. Trong Chrome chọn ⋮ → "Thêm vào màn hình chính" để mở như ứng dụng.
+   Chạm chữ ◆ trên cùng để bật/tắt toàn màn hình.
+
+PYTHON LÀ GÌ, VÌ SAO PHẢI CÀI
+Bàn điều khiển được viết bằng Python, một phần mềm nền miễn phí (giống .NET hay DirectX mà nhiều
+chương trình cần). Bạn không phải mở hay dùng Python, nó chỉ chạy ngầm phía sau.
+Khi bấm CAI_DAT.bat:
+  1. Máy đã có Python  -> bỏ qua, cài tiếp luôn.
+  2. Máy chưa có       -> tự tải và cài Python 3.12 bản chính thức bằng "winget" (công cụ cài phần mềm
+                          có sẵn trong Windows 10/11), khoảng 25 MB, 1-2 phút. Windows hỏi quyền thì bấm Yes.
+  3. Không tự cài được -> trình duyệt mở trang python.org. Tải bản Windows, chạy file cài,
+                          NHỚ TÍCH Ô "Add python.exe to PATH" rồi bấm Install Now.
+                          Cài xong bấm đúp lại CAI_DAT.bat.
+Gỡ Python sau này: Cài đặt -> Ứng dụng -> tìm "Python 3.12" -> Gỡ cài đặt.
+
+NẾU GẶP LỖI
+- "Windows đã bảo vệ PC của bạn" khi bấm CAI_DAT.bat:
+    bấm "Thông tin thêm" -> "Vẫn chạy". (Hiện vì tệp tải từ mạng về.)
+- Windows hỏi về Tường lửa (Firewall):
+    bấm "Cho phép" và tích ô "Mạng riêng" (Private). Không cho phép thì điện thoại không kết nối được.
+- Điện thoại không vào được trang:
+    kiểm tra điện thoại và máy tính dùng CHUNG một Wi-Fi (không dùng 4G).
+- Bật máy xong chưa thấy biểu tượng ◆:
+    chờ vài phút (phần mềm diệt virus đôi khi giữ chương trình lại khi khởi động),
+    hoặc bấm lối tắt "Ban dieu khien" trên màn hình nền.
+- Muốn cài lại từ đầu: bấm lại CAI_DAT.bat, các ô và điện thoại đã kết nối vẫn giữ nguyên.
+
+SẮP Ô ỨNG DỤNG TRÊN MÁY TÍNH
+Kết nối xong, trang trên máy tính tự chuyển sang mục "Ứng dụng": kéo để đổi chỗ, bấm ô để sửa tên / đường link,
+thêm ứng dụng, game (Steam, Epic, lối tắt trên màn hình nền), trang web, thư mục, tệp. Mã QR nhỏ ở góc để kết nối thêm máy.
+Ô nào không có biểu tượng: bấm "Gắn ảnh riêng" và chọn ảnh bất kỳ, trang tự cắt thành ô vuông bo góc.
+Vừa cài thêm ứng dụng / game: bấm "Quét lại máy".
+Ứng dụng mở qua trình khởi động (game, lối tắt đặc biệt): lần chạm đầu ô tự nhận ra cửa sổ vừa mở,
+sau đó chạm thu nhỏ / chạm đúp tắt như bình thường.
+
+SỐ LIỆU CLAUDE (mỗi máy làm một lần)
+Đăng nhập claude.ai trên Chrome thôi chưa đủ. Trên trang máy tính, mục "Kết nối · cài đặt", ô "dữ liệu Claude":
+bấm "Mở trang tiện ích Chrome" -> bật "Chế độ dành cho nhà phát triển" -> "Tải tiện ích đã giải nén" ->
+dán đường dẫn có sẵn trong ô (thư mục tien_ich_chrome trong thư mục chương trình) -> Chọn thư mục.
+Mở claude.ai trên Chrome, khoảng 1 phút sau số liệu hiện lên.
+
+ĐỘ SÁNG MÀN HÌNH
+Màn hình rời: chỉnh qua cáp (màn hình phải bật DDC/CI). Màn hình laptop: chỉnh như phím Fn, hiện tên "Laptop".
+
+GIAO DIỆN Ô THỜI TIẾT
+Trang máy tính, mục "Giao diện": chọn cảnh dưới bầu trời của ô thời tiết: Thành phố (nhà cao tầng, đèn bật / tắt
+theo giờ thật), Ngoại thành (một ngôi nhà và dải đèn đường), Đồi núi. Kéo thanh giờ để xem thử lúc khác trong ngày.
+Thời tiết tự định vị theo mạng (đoán thành phố theo địa chỉ mạng của máy). Tự gõ thành phố ở mục
+"Kết nối · cài đặt" thì thôi tự định vị; bật lại bằng công tắc "Tự định vị theo mạng".
+
+BIỂU TƯỢNG ◆ Ở KHAY HỆ THỐNG (góc phải thanh tác vụ)
+- Chuột trái: mở trang Kết nối điện thoại.
+- Chuột phải: bật/tắt tự chạy cùng Windows, mở trang khi bật máy, thoát chương trình.
+
+CÁC TAB (vuốt ngang để chuyển · giữ lâu tên tab để kéo đổi chỗ)
+- Đồng hồ: giờ số to, giờ 5 nước (giữ lâu một nước để đổi), vuốt khung dưới sang thời tiết.
+- Ứng dụng: chạm = mở / đưa lên trước · chạm lần nữa = thu nhỏ · chạm đúp = tắt · giữ lâu = gán, đổi chỗ, xoá.
+  Gán được cả trang web (gõ youtube.com…), thư mục, tệp.
+  Ô trang web luôn mở trong một CỬA SỔ trình duyệt mới (không chèn thành tab vào cửa sổ đang mở).
+  Mỗi ô trang web điều khiển riêng cửa sổ của nó: chạm để thu nhỏ, chạm đúp để tắt mà không ảnh hưởng
+  ô Chrome hay các cửa sổ trình duyệt khác.
+- Âm lượng: ô Bluetooth trên cùng (tên thiết bị đang kết nối; chạm để bật / tắt Bluetooth, kết nối / ngắt
+  tai nghe, loa đã ghép đôi). Ô Micro ở hàng nút: chạm để tắt / bật micro của máy tính.
+  Chuột, tay cầm... phải bấm Kết nối trong cài đặt Bluetooth của Windows (nút sẽ tự mở trang đó).
+- Âm lượng: âm lượng chung và từng ứng dụng. Chạm nút thiết bị ở góc trên để đổi đầu ra (loa, tai nghe,
+  màn hình HDMI, Bluetooth).
+- Màn hình: độ sáng từng màn hình (màn hình phải bật DDC/CI), mức đặt sẵn, Ánh sáng ban đêm,
+  giao diện ứng dụng Đêm / Ngày / Tự động (mỗi điện thoại, iPad nhớ lựa chọn riêng).
+- iPad / máy tính bảng: tự dùng bố cục riêng, số to hơn.
+- Máy tính: CPU, RAM, card đồ hoạ, ổ C, mạng.
+- Claude: hạn mức Claude (lấy từ Claude Code trên máy, tiện ích Chrome, hoặc sessionKey dán trên trang máy tính).
+
+NHIỀU ĐIỆN THOẠI
+Máy nào quét mã hoặc nhập đúng PIN đều kết nối được. Danh sách nằm trên trang Kết nối điện thoại,
+bấm "Gỡ" để chặn một máy. "Đổi mã PIN" sẽ gỡ tất cả.
+
+GỬI CHO NGƯỜI KHÁC
+Trên trang Kết nối điện thoại bấm "Tạo gói cài đặt (.zip)". Gói không chứa mã PIN, sessionKey, ô ứng dụng
+hay dữ liệu của bạn.
+
+GHI CHÚ
+- Cổng 8787. Cấu hình ở cau_hinh.json, lỗi (nếu có) ở ban_dieu_khien.log.
+- Ánh sáng ban đêm được bật/tắt bằng cách ghi vào cài đặt của Windows. Nếu một bản cập nhật Windows làm việc này
+  không chạy nữa, nút sẽ mở trang cài đặt Ánh sáng ban đêm để bạn tự bật.
+- Để màn hình điện thoại không tự tắt: Cài đặt → Màn hình → Thời gian chờ.

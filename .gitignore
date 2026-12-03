@@ -1,0 +1,12 @@
+# Cấu hình riêng (PIN, session key, thiết bị đã ghép)
+ban_dieu_khien/cau_hinh.json
+claude_meter_config.json
+claude_meter_history.json
+ban_dieu_khien/eq.json
+
+# Bộ nhớ tạm, log, bản sao lưu
+ban_dieu_khien/bo_nho_tam/
+*.log
+*.bak
+__pycache__/
+*.pyc

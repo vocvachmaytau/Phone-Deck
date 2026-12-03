@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<title>Đầu ra âm thanh và giao diện Ngày</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Bố cục: mỗi mục một hàng khung thiết bị (điện thoại ngang + dọc, hoặc iPad), chạy mã giao diện thật với số liệu mẫu */
+:root{--bg:#080808;--ink:#efeee8;--lbl:#7c7b76;--sub:#9a9993;--ghost:#3a3a38;--bezel:#1d1d1b;
+ --ui:'Avenir Next','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:50px}
+h1{font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;text-wrap:balance}
+h1 b{display:inline-block;width:13px;height:13px;background:currentColor;transform:rotate(45deg);margin-right:12px;vertical-align:2px}
+.intro p{color:var(--sub);font-size:15px;line-height:1.6;margin:0 0 10px;max-width:78ch}
+.intro p b{color:var(--ink)}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ghost);padding:6px 10px}
+.jump a:hover,.jump a:focus-visible{border-color:var(--ink);outline:none}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.cap .k{font-size:13px;color:var(--lbl);letter-spacing:.08em;text-transform:uppercase}
+.cap .t{font-size:19px;font-weight:600;display:block;margin-top:4px}
+.cap ul{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:14px;line-height:1.55;max-width:86ch}
+.cap li b{color:var(--ink)}
+.row{display:flex;gap:22px;align-items:flex-start}
+@media (max-width:820px){.row{flex-direction:column}.row>div{width:100%!important;max-width:100%!important}}
+.dev{background:var(--bezel);border-radius:26px;padding:11px;box-sizing:border-box}
+.fit{position:relative;overflow:hidden;border-radius:16px;background:#0f0f0f}
+.fit iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}
+.ol{font-size:12px;color:var(--lbl);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+</style>
+
+<div class="wrap">
+ <header class="intro">
+  <h1><b></b>Đầu ra âm thanh · giao diện Ngày</h1>
+  <p>Hai tính năng mới để duyệt trước. Các khung dưới đây chạy đúng mã giao diện thật với số liệu mẫu, bấm thử được (chạm nút đầu ra, đổi giao diện). App đang dùng chưa thay đổi.</p>
+  <p><b>Tab Âm lượng</b>: dòng thiết bị góc trên phải thành nút bấm, mở bảng chọn loa / tai nghe / màn hình HDMI / Bluetooth. <b>Tab Màn hình</b>: thêm mục <b>Giao diện ứng dụng · Đêm / Ngày / Tự động</b>. Ngày dùng đúng bảng màu sáng của mặt đồng hồ "Thế giới". Tự động: 6:00–18:00 nền sáng, còn lại nền tối. Mỗi điện thoại / iPad nhớ lựa chọn riêng.</p>
+  <nav class="jump"><a href="#dau-ra">Nút đầu ra</a><a href="#bang">Bảng chọn đầu ra</a><a href="#gd">Chọn giao diện</a><a href="#ngay">Giao diện Ngày</a><a href="#ipad">iPad · Ngày</a></nav>
+ </header>
+</div>
+
+<script>
+var PH=[844,390],PV=[390,844],IH=[1024,768],IV=[768,1024];
+var SECTIONS=[
+ ["dau-ra","Tab Âm lượng","Nút chọn đầu ra",["Góc trên bên phải: biểu tượng thiết bị + tên đầu ra đang dùng + ▾. Chạm để mở bảng chọn."],
+  [[PH,"tab=vol","Ngang"],[PV,"tab=vol","Dọc"]]],
+ ["bang","Tab Âm lượng · sau khi chạm nút","Bảng chọn đầu ra âm thanh",["Liệt kê mọi loa, tai nghe, màn hình có loa (HDMI), tai nghe Bluetooth đang bật trên máy tính. Biểu tượng theo loại thiết bị.","Chạm một thiết bị là máy tính chuyển phát tiếng sang đó ngay; dòng đang dùng được tô sáng. Bấm thử được trong khung."],
+  [[PH,"tab=vol&sheet=out","Ngang"],[PV,"tab=vol&sheet=out","Dọc"]]],
+ ["gd","Tab Màn hình","Chọn giao diện ứng dụng",["Hàng <b>Đêm / Ngày / Tự động</b> ngay dưới mức đặt sẵn. Chạm là đổi cả app ngay, thử được trong khung."],
+  [[PH,"tab=screen","Ngang · đang Đêm"],[PV,"tab=screen&theme=day","Dọc · đang Ngày"]]],
+ ["ngay","Giao diện Ngày","Nền trắng ngà, chữ đen",["Số khối, chữ, thanh, biểu đồ đều đổi màu theo. Biểu tượng ứng dụng và bầu trời thời tiết giữ màu thật."],
+  [[PH,"tab=clock&theme=day","Đồng hồ · ngang"],[PV,"tab=apps&theme=day","Ứng dụng · dọc"]]],
+ ["ngay2","Giao diện Ngày","Âm lượng, Máy tính, Claude",[],
+  [[PH,"tab=vol&theme=day","Âm lượng · ngang"],[PV,"tab=claude&theme=day","Claude · dọc"]]],
+ ["ipad","iPad","Giao diện Ngày trên iPad",["Bố cục máy tính bảng số to như bản đã duyệt, chỉ đổi màu."],
+  [[IH,"tab=clock&theme=day","iPad ngang · Đồng hồ"],[IV,"tab=sys&theme=day","iPad dọc · Máy tính"]]]];
+var wrap=document.querySelector(".wrap");
+SECTIONS.forEach(function(s){var sec=document.createElement("section");sec.id=s[0];
+ var frames=s[4].map(function(f){var w=f[0][0],h=f[0][1],port=h>w;return '<div style="flex:'+w+' 1 0;min-width:0;max-width:'+(port?(w>500?460:300):9999)+'px"><div class="dev"'+(port?' style="border-radius:34px"':'')+'><div class="fit" data-w="'+w+'" data-h="'+h+'"><iframe loading="lazy" title="'+f[2]+'" width="'+w+'" height="'+h+'" src="trang_thu.html?demo=1&'+f[1]+'"></iframe></div></div><div class="ol">'+f[2]+'</div></div>';}).join("");
+ sec.innerHTML='<div class="cap"><span class="k">'+s[1]+'</span><span class="t">'+s[2]+'</span>'+(s[3].length?'<ul>'+s[3].map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>':'')+'</div><div class="row">'+frames+'</div>';
+ wrap.appendChild(sec);});
+function fitAll(){document.querySelectorAll(".fit").forEach(function(f){var w=+f.dataset.w,h=+f.dataset.h,k=f.clientWidth/w;f.style.height=(h*k)+"px";f.firstElementChild.style.transform="scale("+k+")";});}
+fitAll();window.addEventListener("resize",fitAll);
+</script>

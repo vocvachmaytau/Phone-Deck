@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<title>Bàn điều khiển cho iPad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Bố cục: mỗi tab một hàng, iPad ngang 1024x768 bên trái, iPad dọc 768x1024 bên phải; trên điện thoại xếp chồng */
+:root{--bg:#080808;--panel:#141413;--ink:#efeee8;--lbl:#7c7b76;--sub:#9a9993;--ghost:#3a3a38;--bezel:#1d1d1b;
+ --ui:'Avenir Next','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:52px}
+h1{font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;text-wrap:balance}
+h1 b{display:inline-block;width:13px;height:13px;background:currentColor;transform:rotate(45deg);margin-right:12px;vertical-align:2px}
+.intro p{color:var(--sub);font-size:15px;line-height:1.6;margin:0 0 10px;max-width:76ch}
+.intro p b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:auto auto auto;gap:6px 22px;font-size:14px;color:var(--sub);margin:6px 0 12px;width:max-content;max-width:100%}
+.cmp b{color:var(--ink);font-weight:600}
+.cmp span:nth-child(-n+3){color:var(--lbl);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ghost);padding:6px 10px}
+.jump a:hover,.jump a:focus-visible{border-color:var(--ink);outline:none}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px}
+.cap .k{font-size:13px;color:var(--lbl);letter-spacing:.08em;text-transform:uppercase}
+.cap .t{font-size:19px;font-weight:600;display:block;margin-top:4px}
+.cap p{margin:6px 0 0;color:var(--sub);font-size:14px;line-height:1.55;max-width:84ch}
+.pair{display:flex;gap:24px;align-items:flex-start}
+.pair .l{flex:1024 1 0;min-width:0}
+.pair .p{flex:576 1 0;min-width:0;max-width:430px}
+@media (max-width:820px){.pair{flex-direction:column}.pair .p{max-width:340px;width:100%}.pair .l{width:100%}}
+.dev{background:var(--bezel);border-radius:26px;padding:14px;box-sizing:border-box}
+.fit{position:relative;overflow:hidden;border-radius:10px;background:#0f0f0f}
+.fit iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}
+.ol{font-size:12px;color:var(--lbl);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+</style>
+
+<div class="wrap">
+ <header class="intro">
+  <h1><b></b>Bàn điều khiển · bản cho iPad</h1>
+  <p>Chương trình tự nhận ra <b>máy tính bảng</b> (màn hình gần vuông như iPad, tỉ lệ 4:3) và chuyển sang bố cục riêng <b>1024 × 768</b> khi nằm ngang, <b>768 × 1024</b> khi dọc. Điện thoại vẫn giữ bố cục cũ. Các khung dưới đây chạy đúng mã giao diện thật với số liệu mẫu, bấm và vuốt thử được.</p>
+  <div class="cmp"><span>số chính</span><span>điện thoại</span><span>iPad</span>
+   <b>Giờ : phút (ngang)</b><span>120</span><b>196 · to hơn 1,6 lần</b>
+   <b>Giờ / phút (dọc)</b><span>130</span><b>185 · to hơn 1,4 lần</b>
+   <b>% âm lượng (ngang / dọc)</b><span>84 / 96</span><b>150 / 170</b>
+   <b>% độ sáng (ngang / dọc)</b><span>84 / 96</span><b>130 / 170</b>
+   <b>% Claude (ngang / dọc)</b><span>70 / 104</span><b>140 / 150</b>
+   <b>Thông số máy (ngang / dọc)</b><span>34 / 40</span><b>80 / 72</b>
+   <b>Biểu tượng ứng dụng</b><span>54 px</span><b>78 px · 18 ô (ngang), 25 ô (dọc)</b></div>
+  <nav class="jump"><a href="#dong-ho">Đồng hồ</a><a href="#thoi-tiet">Thời tiết</a><a href="#ung-dung">Ứng dụng</a><a href="#am-luong">Âm lượng</a><a href="#man-hinh">Màn hình</a><a href="#may-tinh">Máy tính</a><a href="#claude">Claude</a></nav>
+ </header>
+</div>
+
+<script>
+var SECTIONS=[
+ ["dong-ho","clock",0,"Đồng hồ","Giờ và phút số khối to gấp 1,6 lần điện thoại. Ngang: giờ : phút một hàng, ngày + thời tiết và giây ở hàng dưới, khung 5 nước bên dưới với số to. Dọc: giờ một hàng, phút một hàng, giây bên cạnh."],
+ ["thoi-tiet","clock",1,"Đồng hồ · thời tiết thực tế","Vuốt khung dưới sang thời tiết: bầu trời động cao hơn, nhiệt độ và các thông số chữ to."],
+ ["ung-dung","apps",0,"Ứng dụng","Biểu tượng 78 px. Ngang 6 × 3 = 18 ô, dọc 5 × 5 = 25 ô mỗi trang (điện thoại: 12 và 20). Chạm, chạm đúp, giữ lâu như cũ."],
+ ["am-luong","vol",0,"Âm lượng","Số phần trăm to, thanh dày, nút − / + và tắt tiếng lớn. Ngang: các cột từng ứng dụng to hơn. Dọc: mỗi ứng dụng một hàng ngang."],
+ ["man-hinh","screen",0,"Màn hình","Độ sáng, từng màn hình, Ánh sáng ban đêm và mức đặt sẵn đều to hơn, dễ chạm từ xa."],
+ ["may-tinh","sys",0,"Máy tính","Bốn thông số số to; biểu đồ CPU cao gấp đôi; tốc độ mạng chữ to."],
+ ["claude","claude",0,"Claude","Phần trăm phiên 5 giờ rất to, đếm ngược, lời khuyên, mức tuần, chia theo sản phẩm và 7 ngày qua."]];
+var wrap=document.querySelector(".wrap");
+SECTIONS.forEach(function(s){var sec=document.createElement("section");sec.id=s[0];
+ var src=function(){return "trang_thu.html?demo=1&tab="+s[1]+"&cp="+s[2];};
+ sec.innerHTML='<div class="cap"><span class="k">iPad</span><span class="t">'+s[3]+'</span><p>'+s[4]+'</p></div>'+
+  '<div class="pair"><div class="l"><div class="dev"><div class="fit" data-w="1024" data-h="768"><iframe loading="lazy" title="'+s[3]+' · ngang" width="1024" height="768" src="'+src()+'"></iframe></div></div><div class="ol">Nằm ngang · 1024 × 768</div></div>'+
+  '<div class="p"><div class="dev" style="border-radius:30px"><div class="fit" data-w="768" data-h="1024"><iframe loading="lazy" title="'+s[3]+' · dọc" width="768" height="1024" src="'+src()+'"></iframe></div></div><div class="ol">Dọc · 768 × 1024</div></div></div>';
+ wrap.appendChild(sec);});
+function fitAll(){document.querySelectorAll(".fit").forEach(function(f){var w=+f.dataset.w,h=+f.dataset.h,k=f.clientWidth/w;f.style.height=(h*k)+"px";f.firstElementChild.style.transform="scale("+k+")";});}
+fitAll();window.addEventListener("resize",fitAll);
+</script>

@@ -1,0 +1,8 @@
+CLAUDE METER - khi an chuoi
+
+1) Giai nen file zip (chuot phai > Extract All).
+2) Bam dup BAM_VAO_DAY_Windows.bat  (Mac: chuot phai BAM_VAO_DAY_Mac.command > Open)
+   Trinh duyet se tu mo trang huong dan.
+3) Lam theo trang do: cai tien ich Chrome (keo tha thu muc tien_ich_chrome).
+4) Tren iPad (cung wifi): mo Safari, go dia chi hien tren trang,
+   bam nut chia se > Add to Home Screen.
