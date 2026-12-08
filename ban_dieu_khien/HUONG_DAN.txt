@@ -74,6 +74,15 @@ CÁC TAB (vuốt ngang để chuyển · giữ lâu tên tab để kéo đổi c
   Chuột, tay cầm... phải bấm Kết nối trong cài đặt Bluetooth của Windows (nút sẽ tự mở trang đó).
 - Âm lượng: âm lượng chung và từng ứng dụng. Chạm nút thiết bị ở góc trên để đổi đầu ra (loa, tai nghe,
   màn hình HDMI, Bluetooth).
+- Chỉnh âm: EQ 10 dải cho từng đầu ra âm thanh (loa Bluetooth, tai nghe, loa máy, màn hình HDMI).
+  Mỗi đầu ra nhớ kiểu riêng: đổi loa là tự áp kiểu của loa đó. Chạm nút tên loa ở góc trên để chọn đầu ra cần chỉnh.
+  Kiểu có sẵn: Game, House, Authentic, Pop, Cinema (xem phim), Đêm (giảm bass, nghe ban đêm), Tùy chỉnh (chỉnh tay là tự vào ô này).
+  Chạm cột để chọn dải, vuốt dọc trên cột hoặc vuốt ngang trên số to để chỉnh. "Tắt EQ" để nghe so sánh âm gốc.
+  CẦN CÀI EQUALIZER APO (miễn phí) trên máy tính, làm một lần:
+    1. Trên tab Chỉnh âm chạm dòng "Chưa cài Equalizer APO" -> máy tính mở trang tải. Chạy tệp cài.
+    2. Cuối bước cài, cửa sổ Configurator hiện ra: TÍCH các loa / tai nghe muốn chỉnh (cả loa Bluetooth) rồi bấm OK.
+    3. Khởi động lại máy tính khi được hỏi.
+  Loa Bluetooth mới ghép sau này: tab hiện "Loa này chưa bật Equalizer APO", chạm vào để mở Configurator và tích loa đó.
 - Màn hình: độ sáng từng màn hình (màn hình phải bật DDC/CI), mức đặt sẵn, Ánh sáng ban đêm,
   giao diện ứng dụng Đêm / Ngày / Tự động (mỗi điện thoại, iPad nhớ lựa chọn riêng).
 - iPad / máy tính bảng: tự dùng bố cục riêng, số to hơn.

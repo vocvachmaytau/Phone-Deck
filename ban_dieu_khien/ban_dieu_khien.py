@@ -41,6 +41,7 @@ LOG_PATH = os.path.join(APP_DIR, "ban_dieu_khien.log")
 NO_WINDOW = 0x08000000
 sys.path.insert(0, APP_DIR)
 import man_hinh  # noqa: E402
+import chinh_am  # noqa: E402
 
 DEFAULT_CITIES = [["Đức", "Europe/Berlin"], ["Pháp", "Europe/Paris"], ["Tokyo", "Asia/Tokyo"],
                   ["New York", "America/New_York"], ["LA", "America/Los_Angeles"]]
@@ -2018,7 +2019,7 @@ def set_autostart(on):
 
 
 # --------------------------------------------------------------------------- gói cài đặt cho máy khác
-PACKAGE_FILES = ["ban_dieu_khien.py", "nguon_claude.py", "man_hinh.py", "khay.py", "trang.html", "ket_noi.html", "canh_nen.js", "bluetooth_may.py",
+PACKAGE_FILES = ["ban_dieu_khien.py", "nguon_claude.py", "man_hinh.py", "chinh_am.py", "khay.py", "trang.html", "ket_noi.html", "canh_nen.js", "bluetooth_may.py",
                  "CAI_DAT.bat", "CHAY_BAN_DIEU_KHIEN.bat", "HUONG_DAN.txt"]
 
 
@@ -2109,6 +2110,9 @@ class App:
         self.bt = {"on": None, "devices": []}
         self.bt_wake = threading.Event()
         self._enriched = None
+        self.eq = chinh_am.ChinhAm(self.cfg, lambda: save_cfg(self.cfg), log)
+        if self.cfg.get("eq"):  # cài lại Equalizer APO thì config.txt mất dòng Include: ghi lại khi chạy
+            threading.Thread(target=self.eq.write, daemon=True).start()
 
     def set_tile_icon(self, index, image):
         """Gắn ảnh riêng cho ô (ảnh vuông bo góc do trang làm sẵn), hoặc bỏ ảnh riêng khi image rỗng."""
@@ -2332,10 +2336,15 @@ class App:
             vol["inputs"] = list_inputs()
         except Exception:
             vol["inputs"] = []
+        try:
+            eq = self.eq.public(vol.get("outputs") or [])
+        except Exception as e:
+            log("Lỗi đọc chỉnh âm: %r" % e)
+            eq = None
         return {"sys": self.stats.snapshot(), "vol": vol, "running": list(groups.values()), "tiles": tstate,
                 "weather": self.feeds.weather, "claude": self.claude.snapshot(), "screen": self.screen(),
                 "now": int(time.time() * 1000), "scene": self.cfg.get("scene", "hills"), "bt": self.bt_public(),
-                "desk": any(w["hwnd"] in DESK_HIDDEN and w["min"] for w in wins),
+                "desk": any(w["hwnd"] in DESK_HIDDEN and w["min"] for w in wins), "eq": eq,
                 # dấu của danh sách ô: đổi ô trên trang máy tính -> điện thoại thấy dấu khác và tải lại ô
                 "tiles_sig": hashlib.sha1(json.dumps([[t.get("name"), t.get("icon"), t.get("kind"), t.get("target")] for t in tiles],
                                                      ensure_ascii=False).encode("utf-8")).hexdigest()[:12]}
@@ -2527,6 +2536,12 @@ def make_handler(app):
                         except OSError:
                             pass
                         return self._json({"ok": False, "error": "Không tự đổi được, đã mở cài đặt Âm thanh trên máy tính"})
+                if path == "/api/eq":
+                    try:
+                        outs = list_outputs()
+                    except Exception:
+                        outs = []
+                    return self._json(app.eq.set(b, outs))
                 if path == "/api/appvol":
                     set_app_volume(b.get("key") or "", level=b.get("level"), mute=b.get("mute"))
                     return self._json({"ok": True})

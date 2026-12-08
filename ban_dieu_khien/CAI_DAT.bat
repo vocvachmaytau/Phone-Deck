@@ -23,6 +23,9 @@ pause
 exit /b
 
 :copy
+rem --- tat ban cu dang chay (neu co) de ban moi chay dung code moi
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name like 'python%%'\" | Where-Object { $_.CommandLine -like '*ban_dieu_khien.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }" >nul 2>nul
+timeout /t 2 /nobreak >nul
 rem --- 2. Chep chuong trinh vao %LOCALAPPDATA%\BanDieuKhien
 if /i "%SRC%"=="%DEST%\" goto shortcut
 if not exist "%DEST%" mkdir "%DEST%"
